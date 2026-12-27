@@ -1,0 +1,58 @@
+import { Link } from 'react-router-dom'
+import Callout from '../../components/Callout'
+
+export default function RemotePairing() {
+  return (
+    <>
+      <h1>Pair the remote</h1>
+      <p className="lead">
+        VioTV Remote speaks Android TV Remote Protocol v2, the same one Google's own phone remote uses. Any Android TV or
+        Google TV device that supports it can be paired. You don't need Developer options.
+      </p>
+
+      <h2>Install</h2>
+      <p>
+        Build the APK (see <Link to="/docs/build-remote">Build and sign</Link>) and install it on your phone, either by
+        opening the APK file or with <code>adb install -r app-release.apk</code>. The app needs Android 8.0 or newer.
+      </p>
+
+      <h2>Pair</h2>
+      <ol>
+        <li>Connect the phone and the TV to the <strong>same Wi-Fi network</strong>.</li>
+        <li>Open VioTV. TVs that advertise <code>_androidtvremote2._tcp</code> over mDNS appear in the list automatically.</li>
+        <li>Tap your TV, or enter its IP address if it isn't listed.</li>
+        <li>The TV shows a <strong>6-character PIN</strong>. Type it in VioTV.</li>
+        <li>That's it. The pairing certificate is saved, and VioTV reconnects automatically next time.</li>
+      </ol>
+
+      <h2>How it works</h2>
+      <table className="table">
+        <tbody>
+          <tr><th>Discovery</th><td>mDNS / NSD, service type <code>_androidtvremote2._tcp</code></td></tr>
+          <tr><th>Pairing</th><td>TLS on port <code>6467</code>. The PIN is checked against a secret derived from both certificates.</td></tr>
+          <tr><th>Remote control</th><td>TLS on port <code>6466</code>, length-prefixed protobuf messages</td></tr>
+          <tr><th>Client identity</th><td>A self-signed client certificate generated on the phone and kept in the app's private storage</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Permissions</h2>
+      <ul>
+        <li><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, <code>ACCESS_WIFI_STATE</code>: to reach the TV on your LAN.</li>
+        <li><code>CHANGE_WIFI_MULTICAST_STATE</code>: for mDNS discovery.</li>
+        <li><code>RECORD_AUDIO</code>: only used for voice search, and requested the first time you use it.</li>
+        <li><code>VIBRATE</code>: haptic feedback on key presses.</li>
+      </ul>
+
+      <h2>Typing and voice</h2>
+      <p>
+        When a text field on the TV gets focus, VioTV opens your phone's keyboard and sends what you type through the TV's
+        input method (IME). Voice works two ways: <strong>TV mic</strong> streams PCM audio from your phone to the TV's
+        own assistant, and <strong>dictation</strong> converts speech to text on your phone and types the result.
+      </p>
+      <Callout kind="note">
+        Some TV apps draw their own on-screen keyboard and ignore the system IME. If what you type doesn't appear, select
+        the field on the TV first or enter the characters with the D-pad.
+      </Callout>
+    </>
+  )
+}
