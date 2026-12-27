@@ -39,7 +39,8 @@ export default function Layout() {
             </div>
             <p className="muted small">
               Open source under the MIT License.
-              <br />© 2026 Elicon Digital.
+              <br />© 2026 VioTV · An{' '}
+              <a href="https://elicon.io" target="_blank" rel="noreferrer">Elicon</a> Contraption
             </p>
           </div>
           <div className="footer-cols">
