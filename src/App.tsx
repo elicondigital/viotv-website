@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import Launcher from './pages/Launcher'
 import Remote from './pages/Remote'
+import Download from './pages/Download'
 import DocsLayout from './pages/docs/DocsLayout'
 import { docPages } from './pages/docs/registry'
 import NotFound from './pages/NotFound'
@@ -25,6 +26,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="launcher" element={<Launcher />} />
           <Route path="remote" element={<Remote />} />
+          <Route path="download" element={<Download />} />
           <Route path="docs" element={<DocsLayout />}>
             <Route index element={<Navigate to={docPages[0].slug} replace />} />
             {docPages.map((p) => (

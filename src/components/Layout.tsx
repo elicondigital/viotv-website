@@ -22,9 +22,8 @@ export default function Layout() {
             <NavLink to="/launcher" onClick={close}>Launcher</NavLink>
             <NavLink to="/remote" onClick={close}>Remote</NavLink>
             <NavLink to="/docs" onClick={close}>Docs</NavLink>
-            <a href="https://github.com/elicondigital" className="btn btn-ghost btn-sm" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
+            <a href="https://github.com/elicondigital" target="_blank" rel="noreferrer">GitHub</a>
+            <Link to="/download" className="btn btn-primary btn-sm" onClick={close}>Download</Link>
           </nav>
         </div>
       </header>
@@ -48,6 +47,7 @@ export default function Layout() {
               <h4>Software</h4>
               <Link to="/launcher">VioTV Launcher</Link>
               <Link to="/remote">VioTV Remote</Link>
+              <Link to="/download">Download</Link>
             </div>
             <div>
               <h4>Docs</h4>

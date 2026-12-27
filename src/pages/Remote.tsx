@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PhoneMockup from '../components/PhoneMockup'
-import { REMOTE_REPO } from '../links'
+import DownloadButton from '../components/DownloadButton'
+import { REMOTE_RELEASE, REMOTE_REPO } from '../links'
 
 const features = [
   { icon: '⌖', title: 'Automatic discovery', body: 'Finds Android TVs on your Wi-Fi through mDNS (_androidtvremote2._tcp). If one doesn\'t show up, type its IP address.' },
@@ -26,15 +27,16 @@ export default function Remote() {
       <section className="page-hero">
         <div className="container split">
           <div>
-            <span className="eyebrow">VioTV Remote · v1.0.2</span>
+            <span className="eyebrow">VioTV Remote · {REMOTE_RELEASE.tag}</span>
             <h1>The remote that doesn't get lost in the sofa.</h1>
             <p className="lead">
               An Android phone app that controls any Android TV or Google TV over local Wi-Fi with Android TV Remote
               Protocol v2. You don't need ADB or Accessibility, and it shows no ads.
             </p>
             <div className="hero-cta">
-              <Link to="/docs/remote-pairing" className="btn btn-primary">Pairing guide</Link>
-              <a href={REMOTE_REPO} className="btn btn-ghost" target="_blank" rel="noreferrer">View on GitHub</a>
+              <DownloadButton release={REMOTE_RELEASE} />
+              <Link to="/docs/remote-pairing" className="btn btn-ghost">Pairing guide</Link>
+              <a href={REMOTE_REPO} className="btn btn-ghost" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
           <div className="center">

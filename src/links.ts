@@ -8,3 +8,23 @@ export const src = (repo: string, path: string) => `${repo}/blob/main/${path}`
 
 export const LAUNCHER_PKG = 'app/src/main/java/dev/tvhome/launcher'
 export const REMOTE_PKG = 'app/src/main/java/dev/tvhome/remote'
+
+/**
+ * Current releases. Update this block when a new APK is published;
+ * every download button, version tag and install command reads from here.
+ */
+export type Release = { name: string; version: string; tag: string; apk: string; apkUrl: string; sizeMb: string; page: string }
+
+const release = (repo: string, name: string, version: string, apk: string, sizeMb: string): Release => ({
+  name,
+  version,
+  tag: `v${version}`,
+  apk,
+  apkUrl: `${repo}/releases/download/v${version}/${apk}`,
+  sizeMb,
+  page: `${repo}/releases/tag/v${version}`,
+})
+
+export const LAUNCHER_RELEASE = release(LAUNCHER_REPO, 'VioTV Launcher', '2.3.0', 'viotv-launcher-v2.3.0.apk', '3.1')
+export const REMOTE_RELEASE = release(REMOTE_REPO, 'VioTV Remote', '1.0.2', 'viotv-remote-v1.0.2.apk', '4.6')
+export const ALL_RELEASES = (repo: string) => `${repo}/releases`

@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import TvMockup from '../components/TvMockup'
 import PhoneMockup from '../components/PhoneMockup'
-import { LAUNCHER_REPO, REMOTE_REPO } from '../links'
+import DownloadButton from '../components/DownloadButton'
+import { LAUNCHER_RELEASE, LAUNCHER_REPO, REMOTE_RELEASE, REMOTE_REPO } from '../links'
 
 const principles = [
   { title: 'No ads, no tracking', body: 'Your home screen shows your apps. Nothing is promoted and nothing reports back.' },
@@ -26,8 +27,8 @@ export default function Home() {
               into a TV remote over Wi-Fi.
             </p>
             <div className="hero-cta">
-              <Link to="/docs/install-launcher" className="btn btn-primary">Install the launcher</Link>
-              <Link to="/remote" className="btn btn-ghost">Meet the remote</Link>
+              <Link to="/download" className="btn btn-primary">Download both apps</Link>
+              <Link to="/docs/install-launcher" className="btn btn-ghost">Install guide</Link>
             </div>
           </div>
           <div className="hero-art">
@@ -43,7 +44,7 @@ export default function Home() {
         <div className="container">
           <div className="product-grid">
             <article className="product-card">
-              <span className="tag">dev.tvhome.launcher · v2.3.0</span>
+              <span className="tag">dev.tvhome.launcher · {LAUNCHER_RELEASE.tag}</span>
               <h2>VioTV Launcher</h2>
               <p>
                 A home screen for Android TV and Google TV. Apps sort themselves into Streaming, TV, Music, Games and
@@ -57,12 +58,13 @@ export default function Home() {
                 <li>JSON backup and restore</li>
               </ul>
               <div className="card-actions">
-                <Link to="/launcher" className="btn btn-primary btn-sm">Learn more</Link>
+                <DownloadButton release={LAUNCHER_RELEASE} small />
+                <Link to="/launcher" className="btn btn-ghost btn-sm">Learn more</Link>
                 <a href={LAUNCHER_REPO} className="btn btn-ghost btn-sm" target="_blank" rel="noreferrer">Source</a>
               </div>
             </article>
             <article className="product-card alt">
-              <span className="tag">dev.tvhome.remote · v1.0.2</span>
+              <span className="tag">dev.tvhome.remote · {REMOTE_RELEASE.tag}</span>
               <h2>VioTV Remote</h2>
               <p>
                 An Android phone app that controls any Android TV or Google TV over your home Wi-Fi, using the same
@@ -75,7 +77,8 @@ export default function Home() {
                 <li>Voice search through the TV mic or phone dictation</li>
               </ul>
               <div className="card-actions">
-                <Link to="/remote" className="btn btn-primary btn-sm">Learn more</Link>
+                <DownloadButton release={REMOTE_RELEASE} small />
+                <Link to="/remote" className="btn btn-ghost btn-sm">Learn more</Link>
                 <a href={REMOTE_REPO} className="btn btn-ghost btn-sm" target="_blank" rel="noreferrer">Source</a>
               </div>
             </article>

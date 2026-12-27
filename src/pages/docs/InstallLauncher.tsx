@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import CodeBlock from '../../components/CodeBlock'
 import Callout from '../../components/Callout'
+import DownloadButton from '../../components/DownloadButton'
+import { LAUNCHER_RELEASE } from '../../links'
 
 export default function InstallLauncher() {
   return (
@@ -10,10 +12,13 @@ export default function InstallLauncher() {
         Sideload the APK over ADB, turn off the stock Google TV home screen, and set VioTV as the Home app.
       </p>
 
-      <Callout kind="note" title="You need an APK first">
-        There are no prebuilt releases yet. Build <code>app-release.apk</code> yourself by following{' '}
-        <Link to="/docs/build-launcher">Build from source</Link>. It takes one Gradle command.
-      </Callout>
+      <h2>Get the APK</h2>
+      <p>Download the latest release to the computer you'll run ADB from:</p>
+      <p><DownloadButton release={LAUNCHER_RELEASE} /></p>
+      <p className="small muted">
+        Or build your own with your changes and a TMDB key built in: see{' '}
+        <Link to="/docs/build-launcher">Build from source</Link>.
+      </p>
 
       <h2>1. Turn on debugging on the TV</h2>
       <ol>
@@ -29,7 +34,7 @@ export default function InstallLauncher() {
       <h2>2. Connect and install</h2>
       <CodeBlock lang="bash">{`adb connect TV_IP:5555`}</CodeBlock>
       <p>The first time, the TV asks you to allow debugging. Accept it, then install (or upgrade):</p>
-      <CodeBlock lang="bash">{`adb install -r app-release.apk`}</CodeBlock>
+      <CodeBlock lang="bash">{`adb install -r ${LAUNCHER_RELEASE.apk}`}</CodeBlock>
 
       <h2>3. Disable the stock launcher</h2>
       <p>Disable the stock Google TV launcher so that HOME falls back to VioTV:</p>
@@ -42,7 +47,7 @@ export default function InstallLauncher() {
       <p>Press the Home button. The TV should open VioTV Launcher.</p>
 
       <Callout kind="tip" title="First run">
-        Open <em>Settings</em> from the header to add a TMDB key (if you didn't build it in), sign in to Plex through{' '}
+        The released APK has no TMDB key built in. Open <em>Settings</em> from the header to add one, sign in to Plex through{' '}
         <code>plex.tv/link</code>, pick your weather city, and choose which header widgets to show.
       </Callout>
 

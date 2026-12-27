@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import TvMockup from '../components/TvMockup'
-import { LAUNCHER_REPO } from '../links'
+import DownloadButton from '../components/DownloadButton'
+import { LAUNCHER_RELEASE, LAUNCHER_REPO } from '../links'
 
 const features = [
   { icon: '▦', title: 'Grouped app rows', body: 'Installed apps land in Streaming, TV, Music, Games, Utilities or Other rows, based on their package name and Android category.' },
@@ -28,15 +29,16 @@ export default function Launcher() {
       <section className="page-hero">
         <div className="container split">
           <div>
-            <span className="eyebrow">VioTV Launcher · v2.3.0</span>
+            <span className="eyebrow">VioTV Launcher · {LAUNCHER_RELEASE.tag}</span>
             <h1>Your apps first, and nothing else.</h1>
             <p className="lead">
               A custom home screen for Android TV and Google TV, built with Kotlin and Jetpack Compose. It doesn't
               need an Accessibility Service, and it shows no ads.
             </p>
             <div className="hero-cta">
-              <Link to="/docs/install-launcher" className="btn btn-primary">Install guide</Link>
-              <a href={LAUNCHER_REPO} className="btn btn-ghost" target="_blank" rel="noreferrer">View on GitHub</a>
+              <DownloadButton release={LAUNCHER_RELEASE} />
+              <Link to="/docs/install-launcher" className="btn btn-ghost">Install guide</Link>
+              <a href={LAUNCHER_REPO} className="btn btn-ghost" target="_blank" rel="noreferrer">GitHub</a>
             </div>
           </div>
           <TvMockup />

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import Callout from '../../components/Callout'
+import DownloadButton from '../../components/DownloadButton'
+import { REMOTE_RELEASE } from '../../links'
 
 export default function RemotePairing() {
   return (
@@ -12,8 +14,13 @@ export default function RemotePairing() {
 
       <h2>Install</h2>
       <p>
-        Build the APK (see <Link to="/docs/build-remote">Build and sign</Link>) and install it on your phone, either by
-        opening the APK file or with <code>adb install -r app-release.apk</code>. The app needs Android 8.0 or newer.
+        Download the APK on your phone and open it. Android asks you to allow your browser or file manager to install
+        unknown apps. The app needs Android 8.0 or newer.
+      </p>
+      <p><DownloadButton release={REMOTE_RELEASE} /></p>
+      <p className="small muted">
+        Installing from a computer works too: <code>adb install -r {REMOTE_RELEASE.apk}</code>. To build your own, see{' '}
+        <Link to="/docs/build-remote">Build and sign</Link>.
       </p>
 
       <h2>Pair</h2>
