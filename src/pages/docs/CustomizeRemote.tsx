@@ -79,7 +79,7 @@ export default function CustomizeRemote() {
     vendor = Build.MANUFACTURER ?: "Android",
     osVersion = Build.VERSION.RELEASE ?: "14",
     appName = "VioTV",
-    appVersion = "1.0.2",
+    appVersion = BuildConfig.VERSION_NAME,
 )`}</CodeBlock>
       <p>
         The pairing client name (<code>"VioTV"</code>) is the default argument of <code>PairingClient.begin</code> in{' '}
@@ -120,6 +120,8 @@ export default function CustomizeRemote() {
           <tr><td><code>remote/</code></td><td><code>RemoteSession</code>, the live connection, key events and reconnects</td></tr>
           <tr><td><code>ime/</code></td><td>Keeps phone keyboard input in sync with the TV's text field</td></tr>
           <tr><td><code>voice/</code></td><td>TV mic PCM streaming and phone dictation</td></tr>
+          <tr><td><code>service/</code></td><td>Keep-alive foreground service, its notification and call state monitoring</td></tr>
+          <tr><td><code>call/</code>, <code>input/</code>, <code>share/</code>, <code>sleep/</code>, <code>tile/</code></td><td>Auto-pause on calls, hardware volume buttons, Share to TV, sleep timer and Quick Settings tile</td></tr>
           <tr><td><code>data/</code></td><td>Saved devices and the connection state machine</td></tr>
           <tr><td><code>ui/</code></td><td>Compose screens, view model, trackpad gestures and theme</td></tr>
         </tbody>

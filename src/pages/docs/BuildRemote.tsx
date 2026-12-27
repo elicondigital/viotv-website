@@ -48,8 +48,8 @@ keyPassword=YOUR_KEY_PASSWORD`}</CodeBlock>
         <code style={{ display: 'block', marginTop: 8 }}>apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk</code>
       </Callout>
       <Callout kind="note" title="Bumping the version">
-        <code>versionName</code> in <code>app/build.gradle.kts</code> and the <code>appVersion</code> string in{' '}
-        <code>VioTvApplication.kt</code> (sent to the TV during pairing) are separate. Update both.
+        Change <code>versionName</code> and <code>versionCode</code> in <code>app/build.gradle.kts</code>. The version
+        sent to the TV during pairing is read from <code>versionName</code>.
       </Callout>
     </>
   )

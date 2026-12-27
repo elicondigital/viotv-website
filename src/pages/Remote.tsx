@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PhoneMockup from '../components/PhoneMockup'
 import DownloadButton from '../components/DownloadButton'
+import RemoteUpgradeNote from '../components/RemoteUpgradeNote'
 import { REMOTE_RELEASE, REMOTE_REPO } from '../links'
 
 const features = [
@@ -12,6 +13,18 @@ const features = [
   { icon: '🎙', title: 'Two kinds of voice search', body: 'Stream raw audio to the TV\'s own voice assistant, or dictate on the phone and send the text.' },
   { icon: '↗', title: 'App shortcuts and deep links', body: 'One tap opens Netflix, Prime Video, Apple TV+, Plex or YouTube. You can add your own deep links too.' },
   { icon: '⇄', title: 'Launcher companion hook', body: 'A CompanionClient interface is ready for talking to VioTV Launcher directly, for things like search and backup sync.' },
+]
+
+const whatsNew = [
+  { icon: '▣', title: 'Everything on one screen', body: 'No scrolling. The trackpad and D-pad sit in the thumb zone beside a vertical volume rocker, with Mute and Power in the top bar. Media, navigation, keyboard, TV mic, dictation and disconnect are all icon buttons.' },
+  { icon: '◉', title: 'Keep-alive notification', body: 'Holds the TV connection in the background so battery optimizers don\'t drop it mid-movie. Play/Pause, Mute, Volume and Disconnect sit in the notification shade and on the lock screen.' },
+  { icon: '▦', title: 'Quick Settings tile', body: 'Add the VioTV tile to your Android pull-down shade and open the remote in one tap.' },
+  { icon: '◧', title: 'Hardware volume buttons', body: 'Your phone\'s volume buttons adjust the TV volume while VioTV is open.' },
+  { icon: '↗', title: 'Share to TV', body: 'Share a YouTube, Netflix, Prime, Plex or web link from any phone app to VioTV and it opens on your TV.' },
+  { icon: '⎘', title: 'One-tap clipboard paste', body: 'Paste a copied password, email or search term from your phone into the TV\'s focused text field.' },
+  { icon: '☏', title: 'Auto-pause on calls', body: 'Pauses the TV when your phone rings. It is off until you turn it on.' },
+  { icon: '◷', title: 'Sleep timer', body: 'Turns the TV off after 15, 30, 45 or 60 minutes, with no digging through TV menus.' },
+  { icon: '⟳', title: 'Updates and steadier reconnects', body: 'Checks GitHub Releases on launch and installs new versions with one tap. Stale socket drops no longer trigger reconnect loops.' },
 ]
 
 const steps = [
@@ -47,6 +60,26 @@ export default function Remote() {
 
       <section className="section">
         <div className="container">
+          <h2 className="section-title">What's new in {REMOTE_RELEASE.tag}</h2>
+          <p className="muted">
+            Includes the single-screen redesign from v1.1.0.{' '}
+            <a href={REMOTE_RELEASE.page} target="_blank" rel="noreferrer">Release notes</a>
+          </p>
+          <div className="feature-grid three">
+            {whatsNew.map((f) => (
+              <div className="feature" key={f.title}>
+                <div className="feature-icon">{f.icon}</div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+            ))}
+          </div>
+          <RemoteUpgradeNote />
+        </div>
+      </section>
+
+      <section className="section section-tint">
+        <div className="container">
           <h2 className="section-title">Features</h2>
           <div className="feature-grid">
             {features.map((f) => (
@@ -60,7 +93,7 @@ export default function Remote() {
         </div>
       </section>
 
-      <section className="section section-tint">
+      <section className="section">
         <div className="container split split-top">
           <div>
             <h2 className="section-title">Pair in four steps</h2>
