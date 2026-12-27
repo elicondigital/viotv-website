@@ -16,7 +16,7 @@ export default function Introduction() {
         <tbody>
           <tr><th>Runs on</th><td>Android TV / Google TV</td><td>Android phone</td></tr>
           <tr><th>Package</th><td><code>dev.tvhome.launcher</code></td><td><code>dev.tvhome.remote</code></td></tr>
-          <tr><th>Version</th><td>{LAUNCHER_RELEASE.version} (code 8)</td><td>{REMOTE_RELEASE.version} (code 3)</td></tr>
+          <tr><th>Version</th><td>{LAUNCHER_RELEASE.version} (code 8)</td><td>{REMOTE_RELEASE.version} (code 5)</td></tr>
           <tr><th>Download</th><td><a href={LAUNCHER_RELEASE.apkUrl}>{LAUNCHER_RELEASE.apk}</a></td><td><a href={REMOTE_RELEASE.apkUrl}>{REMOTE_RELEASE.apk}</a></td></tr>
           <tr><th>Min Android</th><td>8.0 (API 26)</td><td>8.0 (API 26)</td></tr>
           <tr><th>Stack</th><td>Kotlin, Compose for TV, Coil</td><td>Kotlin, Compose, Material 3</td></tr>

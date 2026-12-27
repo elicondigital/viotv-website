@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import CodeBlock from '../components/CodeBlock'
 import Callout from '../components/Callout'
 import DownloadButton from '../components/DownloadButton'
+import RemoteUpgradeNote from '../components/RemoteUpgradeNote'
 import { ALL_RELEASES, LAUNCHER_RELEASE, LAUNCHER_REPO, REMOTE_RELEASE, REMOTE_REPO } from '../links'
 
 export default function Download() {
@@ -52,6 +53,7 @@ adb install -r ${LAUNCHER_RELEASE.apk}`}</CodeBlock>
               Open the downloaded file on your phone and allow your browser or file manager to install unknown apps
               when Android asks.
             </p>
+            <p className="small muted checksum">SHA-256: <code>{REMOTE_RELEASE.sha256}</code></p>
           </article>
         </div>
       </section>
@@ -65,7 +67,8 @@ adb install -r ${LAUNCHER_RELEASE.apk}`}</CodeBlock>
             <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">themoviedb.org</a> in
             launcher Settings. Everything else works without one.
           </Callout>
-          <Callout kind="warn" title="These builds use a debug signing key">
+          <RemoteUpgradeNote />
+          <Callout kind="warn" title="The launcher build uses a debug signing key">
             Android only lets you upgrade an app with an APK signed by the same key. If you later install a build signed
             with a different key, such as one you built yourself or a future release signed with a release key, you'll
             have to uninstall the old version first. Back up the launcher layout from Settings before you do that.

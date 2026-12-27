@@ -72,9 +72,9 @@ export default function Home() {
               </p>
               <ul className="checks">
                 <li>Finds TVs on the network automatically</li>
-                <li>D-pad plus a swipe trackpad</li>
-                <li>Type with your phone keyboard</li>
-                <li>Voice search through the TV mic or phone dictation</li>
+                <li>Trackpad, D-pad and volume rocker on one screen</li>
+                <li>Playback and volume controls in a keep-alive notification</li>
+                <li>Phone keyboard, clipboard paste and voice search</li>
               </ul>
               <div className="card-actions">
                 <DownloadButton release={REMOTE_RELEASE} small />

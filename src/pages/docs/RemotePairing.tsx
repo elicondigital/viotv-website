@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Callout from '../../components/Callout'
 import DownloadButton from '../../components/DownloadButton'
+import RemoteUpgradeNote from '../../components/RemoteUpgradeNote'
 import { REMOTE_RELEASE } from '../../links'
 
 export default function RemotePairing() {
@@ -22,6 +23,7 @@ export default function RemotePairing() {
         Installing from a computer works too: <code>adb install -r {REMOTE_RELEASE.apk}</code>. To build your own, see{' '}
         <Link to="/docs/build-remote">Build and sign</Link>.
       </p>
+      <RemoteUpgradeNote />
 
       <h2>Pair</h2>
       <ol>
@@ -48,7 +50,17 @@ export default function RemotePairing() {
         <li><code>CHANGE_WIFI_MULTICAST_STATE</code>: for mDNS discovery.</li>
         <li><code>RECORD_AUDIO</code>: only used for voice search, and requested the first time you use it.</li>
         <li><code>VIBRATE</code>: haptic feedback on key presses.</li>
+        <li><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, <code>POST_NOTIFICATIONS</code>: for the keep-alive notification while a TV is connected.</li>
+        <li><code>READ_PHONE_STATE</code>: only used for auto-pause on incoming calls, and requested when you turn that on.</li>
+        <li><code>REQUEST_INSTALL_PACKAGES</code>: lets the built-in updater install new releases.</li>
       </ul>
+
+      <h2>Remote Options</h2>
+      <p>
+        Tap the <strong>Connected</strong> pill at the top of the remote to open Remote Options. There you can turn
+        hardware volume buttons on or off, enable auto-pause on incoming calls, start a sleep timer and add the Quick
+        Settings tile. Hardware volume is on by default, and auto-pause is off.
+      </p>
 
       <h2>Typing and voice</h2>
       <p>
