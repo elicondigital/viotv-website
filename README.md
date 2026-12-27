@@ -5,7 +5,7 @@ Website and documentation for the VioTV apps:
 - [viotv-launcher](https://github.com/elicondigital/viotv-launcher), an ad-free Android TV / Google TV home screen
 - [viotv-remote](https://github.com/elicondigital/viotv-remote), an Android phone remote for Android TV
 
-Live at **https://elicondigital.github.io/viotv-website/**
+Live at **https://viotv.elicon.io/**
 
 ## Stack
 
@@ -15,7 +15,7 @@ React 19, React Router (hash routing, so deep links work on GitHub Pages), Vite 
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173/viotv-website/
+npm run dev       # http://localhost:5173/
 npm run build     # type-check and build to dist/
 npm run preview   # serve dist/
 ```
@@ -35,7 +35,7 @@ To add a docs page, create a component in `src/pages/docs/` and add an entry to 
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. The Vite `base` is `/viotv-website/`. Change it in `vite.config.ts` if the repo is renamed or you move to a custom domain (use `/` for a custom domain).
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages. The site is served from the custom domain `viotv.elicon.io` (see `public/CNAME`), so the Vite `base` is `/`. If you ever drop the custom domain and serve from `elicondigital.github.io/viotv-website/`, change `base` in `vite.config.ts` to `/viotv-website/`, or the page will load blank.
 
 ## License
 
