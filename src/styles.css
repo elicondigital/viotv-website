@@ -69,7 +69,7 @@ kbd { font-family: var(--mono); font-size: 0.82em; background: var(--panel-2); b
 .hero-inner { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
 .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .hero-art { position: relative; padding-bottom: 40px; }
-.hero-phone { position: absolute; right: -10px; bottom: -10px; transform: scale(0.62); transform-origin: bottom right; }
+.hero-phone { position: absolute; right: -10px; bottom: -10px; transform: scale(0.54); transform-origin: bottom right; }
 .page-hero { position: relative; overflow: hidden; padding: 72px 0 56px; }
 .page-hero .container { position: relative; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
@@ -77,38 +77,12 @@ kbd { font-family: var(--mono); font-size: 0.82em; background: var(--panel-2); b
 
 /* TV mockup */
 .tv { width: 100%; max-width: 620px; filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55)); }
-.tv-screen { position: relative; overflow: hidden; aspect-ratio: 16 / 10.4; border-radius: 14px; border: 8px solid #05070b; outline: 1px solid rgba(255, 255, 255, 0.08); background: linear-gradient(180deg, #070b14, #0c1426 70%, #080d18); padding: 4% 4.5%; font-size: clamp(7px, 1.25vw, 11px); }
-.tv-glow { position: absolute; inset: 0; background: radial-gradient(50% 60% at 80% 0%, rgba(99, 102, 241, 0.35), transparent 70%), radial-gradient(40% 50% at 0% 30%, rgba(56, 189, 248, 0.22), transparent 70%); animation: drift 12s ease-in-out infinite alternate; }
-@keyframes drift { to { transform: translate3d(-4%, 3%, 0) scale(1.08); } }
-.tv-header { position: relative; display: flex; justify-content: space-between; margin-bottom: 4%; }
-.tv-tabs, .tv-widgets { display: flex; gap: 1.4em; color: var(--muted); }
-.tv-tabs .active { color: var(--ink); font-weight: 700; border-bottom: 2px solid var(--accent); }
-.tv-row { position: relative; margin-bottom: 3%; }
-.tv-row-title { color: var(--ink); font-weight: 650; margin-bottom: 0.7em; opacity: 0.85; }
-.tv-tiles { display: flex; gap: 2%; }
-.tv-tile { position: relative; flex: 0 0 22%; aspect-ratio: 16 / 9; border-radius: 0.8em; display: flex; align-items: flex-end; padding: 0.6em 0.8em; font-weight: 600; color: rgba(255, 255, 255, 0.92); background: linear-gradient(135deg, hsl(var(--h) 70% 45% / 0.9), hsl(calc(var(--h) + 40) 70% 25% / 0.9)); overflow: hidden; }
-.tv-tile i { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--mint); }
-.tv-tile.focused { transform: scale(1.1); outline: 2px solid var(--accent); box-shadow: 0 0 0 4px rgba(143, 180, 255, 0.35), 0 10px 30px rgba(0, 0, 0, 0.5); z-index: 2; animation: pulse 2.4s ease-in-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(143, 180, 255, 0.18), 0 10px 30px rgba(0, 0, 0, 0.5); } }
+.tv-screen { display: block; width: 100%; height: auto; border-radius: 14px; border: 8px solid #05070b; outline: 1px solid rgba(255, 255, 255, 0.08); }
 .tv-stand { width: 28%; height: 10px; margin: 0 auto; background: linear-gradient(#11151c, #05070b); border-radius: 0 0 10px 10px; }
 
 /* Phone mockup */
-.phone { width: 260px; border-radius: 38px; border: 8px solid #05070b; outline: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(180deg, #101624, #07090f); padding: 34px 20px 24px; position: relative; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
-.phone-notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 70px; height: 16px; border-radius: 10px; background: #05070b; }
-.phone-top { display: flex; align-items: center; gap: 8px; justify-content: center; font-size: 0.8rem; color: #93a4bd; margin-bottom: 22px; }
-.phone-top .dot { width: 8px; height: 8px; border-radius: 50%; background: #7cffcb; box-shadow: 0 0 10px #7cffcb; }
-.phone-pad { display: flex; justify-content: center; margin-bottom: 22px; }
-.pad-ring { position: relative; width: 170px; height: 170px; border-radius: 50%; background: #172033; border: 1px solid #2a3a55; box-shadow: inset 0 0 30px rgba(61, 220, 255, 0.08); }
-.pad-ring > span { position: absolute; color: #3ddcff; font-size: 0.8rem; }
-.pad-ring .up { top: 12px; left: 50%; transform: translateX(-50%); }
-.pad-ring .down { bottom: 12px; left: 50%; transform: translateX(-50%); }
-.pad-ring .left { left: 14px; top: 50%; transform: translateY(-50%); }
-.pad-ring .right { right: 14px; top: 50%; transform: translateY(-50%); }
-.pad-ok { position: absolute; inset: 50px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #07090f; background: linear-gradient(135deg, #3ddcff, #7cffcb); box-shadow: 0 0 24px rgba(61, 220, 255, 0.45); }
-.phone-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
-.phone-keys span { display: grid; place-items: center; height: 42px; border-radius: 14px; background: #172033; border: 1px solid #2a3a55; color: #e8f7ff; font-size: 1rem; }
-.phone-apps { display: flex; gap: 8px; margin-top: 14px; }
-.phone-apps span { flex: 1; text-align: center; font-size: 0.7rem; padding: 8px 0; border-radius: 10px; background: rgba(61, 220, 255, 0.1); color: #3ddcff; border: 1px solid rgba(61, 220, 255, 0.25); }
+/* The crop hides the Android app-switcher header at the top of the capture. */
+.phone { display: block; box-sizing: content-box; width: 244px; height: auto; aspect-ratio: 457 / 966; object-fit: cover; object-position: 0 91%; border-radius: 38px; border: 8px solid #05070b; outline: 1px solid rgba(255, 255, 255, 0.1); background: #07090f; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55); }
 
 /* Sections */
 .section { padding: 80px 0; }
