@@ -30,9 +30,9 @@ export const LAUNCHER_RELEASE = release(LAUNCHER_REPO, 'VioTV Launcher', '2.3.0'
 export const REMOTE_RELEASE = release(
   REMOTE_REPO,
   'VioTV Remote',
-  '1.2.0',
-  'viotv-remote-v1.2.0.apk',
+  '1.2.1',
+  'viotv-remote-v1.2.1.apk',
   '4.6',
-  '033723f4aa43005f12ec2870606e462fda85b3f1377727744c142a4d856f26db',
+  '954bd29db202f3428875e99981bd0a3041215dafdaf079e625e049d083508d72',
 )
 export const ALL_RELEASES = (repo: string) => `${repo}/releases`

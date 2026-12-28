@@ -64,6 +64,13 @@ const remoteIssues: [string, ReactNode][] = [
     <>The TV app probably draws its own keyboard. Select the text field on the TV first, or use the D-pad.</>,
   ],
   [
+    'The keep-alive notification stays after closing the app',
+    <>
+      This was a bug in v1.2.0. Update to v1.2.1 or newer, where clearing VioTV from Recents disconnects the TV and
+      removes the notification.
+    </>,
+  ],
+  [
     'Pairing used to work but now fails',
     <>
       The TV may have lost its pairing, for example after a factory reset. Clear VioTV's storage in Android settings
