@@ -17,7 +17,7 @@ const features = [
 
 const whatsNew = [
   { icon: '▣', title: 'Everything on one screen', body: 'No scrolling. The trackpad and D-pad sit in the thumb zone beside a vertical volume rocker, with Mute and Power in the top bar. Media, navigation, keyboard, TV mic, dictation and disconnect are all icon buttons.' },
-  { icon: '◉', title: 'Keep-alive notification', body: 'Holds the TV connection in the background so battery optimizers don\'t drop it mid-movie. Play/Pause, Mute, Volume and Disconnect sit in the notification shade and on the lock screen.' },
+  { icon: '◉', title: 'Keep-alive notification', body: 'Holds the TV connection in the background so battery optimizers don\'t drop it mid-movie. Play/Pause, Mute, Volume and Disconnect sit in the notification shade and on the lock screen. Clear VioTV from Recents to end the session.' },
   { icon: '▦', title: 'Quick Settings tile', body: 'Add the VioTV tile to your Android pull-down shade and open the remote in one tap.' },
   { icon: '◧', title: 'Hardware volume buttons', body: 'Your phone\'s volume buttons adjust the TV volume while VioTV is open.' },
   { icon: '↗', title: 'Share to TV', body: 'Share a YouTube, Netflix, Prime, Plex or web link from any phone app to VioTV and it opens on your TV.' },
@@ -62,7 +62,8 @@ export default function Remote() {
         <div className="container">
           <h2 className="section-title">What's new in {REMOTE_RELEASE.tag}</h2>
           <p className="muted">
-            Includes the single-screen redesign from v1.1.0.{' '}
+            Clearing VioTV from Recents now disconnects the TV, cancels any sleep timer and removes the keep-alive
+            notification, which used to stay behind. The features below arrived in v1.1.0 and v1.2.0.{' '}
             <a href={REMOTE_RELEASE.page} target="_blank" rel="noreferrer">Release notes</a>
           </p>
           <div className="feature-grid three">

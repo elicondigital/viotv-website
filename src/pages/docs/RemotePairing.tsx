@@ -62,6 +62,14 @@ export default function RemotePairing() {
         Settings tile. Hardware volume is on by default, and auto-pause is off.
       </p>
 
+      <h2>Staying connected in the background</h2>
+      <p>
+        While a TV is connected, a keep-alive notification holds the connection open. Going Home, switching apps or
+        locking the screen doesn't end it. To disconnect, tap <strong>Disconnect</strong> in the notification or clear
+        VioTV from Recents. Clearing it from Recents also cancels a running sleep timer, so leave VioTV in Recents if you
+        want the timer to turn the TV off.
+      </p>
+
       <h2>Typing and voice</h2>
       <p>
         When a text field on the TV gets focus, VioTV opens your phone's keyboard and sends what you type through the TV's
